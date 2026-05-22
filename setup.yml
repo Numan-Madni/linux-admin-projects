@@ -1,0 +1,13 @@
+
+sts: servers
+  become: yes
+  tasks:
+    - name: Install packages
+      yum:
+        name: git
+        state: present
+
+    - name: Start SSH
+      service:
+        name: sshd
+        state: started
